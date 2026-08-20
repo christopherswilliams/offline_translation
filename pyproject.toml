@@ -1,0 +1,27 @@
+[project]
+name = "offline-translation"
+authors = [{ name = "Offline Translation Contributors" }]
+description = "Privacy-first offline content translation infrastructure for Frappe"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = []
+
+[project.optional-dependencies]
+argos = ["argostranslate>=1.9,<2"]
+detection = ["langdetect>=1.0.9,<2"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["flit_core>=3.9,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "offline_translation"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["offline_translation/tests"]

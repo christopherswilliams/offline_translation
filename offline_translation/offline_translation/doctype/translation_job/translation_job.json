@@ -1,0 +1,18 @@
+{
+ "doctype":"DocType", "name":"Translation Job", "module":"Offline Translation",
+ "autoname":"TR-JOB-.YYYY.-.#####", "track_changes":0,
+ "field_order":["document_translation","status","attempt","started_on","completed_on","duration_seconds","error_message"],
+ "fields":[
+  {"fieldname":"document_translation","label":"Document Translation","fieldtype":"Link","options":"Document Translation","reqd":1,"in_list_view":1},
+  {"fieldname":"status","label":"Status","fieldtype":"Select","options":"Pending\nProcessing\nCompleted\nFailed\nCancelled","reqd":1,"in_list_view":1},
+  {"fieldname":"attempt","label":"Attempt","fieldtype":"Int","default":"1","read_only":1},
+  {"fieldname":"started_on","label":"Started On","fieldtype":"Datetime","read_only":1,"in_list_view":1},
+  {"fieldname":"completed_on","label":"Completed On","fieldtype":"Datetime","read_only":1},
+  {"fieldname":"duration_seconds","label":"Duration (seconds)","fieldtype":"Float","read_only":1},
+  {"fieldname":"error_message","label":"Error","fieldtype":"Long Text","read_only":1}
+ ],
+ "permissions":[
+  {"role":"Translation Manager","read":1},
+  {"role":"Translation Administrator","read":1,"delete":1}
+ ]
+}

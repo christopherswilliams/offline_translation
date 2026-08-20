@@ -1,0 +1,7 @@
+[
+ {"doctype":"Role","name":"Translation User","role_name":"Translation User","desk_access":1,"disabled":0},
+ {"doctype":"Role","name":"Translation Editor","role_name":"Translation Editor","desk_access":1,"disabled":0},
+ {"doctype":"Role","name":"Translation Reviewer","role_name":"Translation Reviewer","desk_access":1,"disabled":0},
+ {"doctype":"Role","name":"Translation Manager","role_name":"Translation Manager","desk_access":1,"disabled":0},
+ {"doctype":"Role","name":"Translation Administrator","role_name":"Translation Administrator","desk_access":1,"disabled":0}
+]

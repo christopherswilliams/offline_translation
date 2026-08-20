@@ -1,0 +1,244 @@
+{
+ "doctype": "DocType",
+ "name": "Document Translation",
+ "module": "Offline Translation",
+ "autoname": "hash",
+ "title_field": "reference_name",
+ "track_changes": 1,
+ "search_fields": "reference_name,reference_fieldname,target_language",
+ "field_order": [
+  "reference_section",
+  "reference_doctype",
+  "reference_name",
+  "reference_fieldname",
+  "child_doctype",
+  "child_name",
+  "language_section",
+  "source_language",
+  "target_language",
+  "translation_status",
+  "content_section",
+  "source_content",
+  "translated_content",
+  "source_content_hash",
+  "metadata_section",
+  "translation_provider",
+  "translation_model",
+  "translation_route",
+  "requested_by",
+  "translated_on",
+  "duration_ms",
+  "retry_count",
+  "last_manually_edited_by",
+  "last_manually_edited_on",
+  "reviewed_by",
+  "reviewed_on",
+  "error_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_section",
+   "label": "Reference",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "label": "Reference DocType",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "label": "Reference Document",
+   "fieldtype": "Dynamic Link",
+   "options": "reference_doctype",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_fieldname",
+   "label": "Field",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "child_doctype",
+   "label": "Child DocType",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "child_name",
+   "label": "Child Row",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "language_section",
+   "label": "Languages and Status",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source_language",
+   "label": "Source Language",
+   "fieldtype": "Link",
+   "options": "Language"
+  },
+  {
+   "fieldname": "target_language",
+   "label": "Target Language",
+   "fieldtype": "Link",
+   "options": "Language",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "translation_status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Pending\nProcessing\nCompleted\nFailed\nOutdated\nCancelled\nNeeds Review\nApproved\nManually Edited\nRejected",
+   "default": "Pending",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "content_section",
+   "label": "Content",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source_content",
+   "label": "Source Content",
+   "fieldtype": "Long Text",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "translated_content",
+   "label": "Translated Content",
+   "fieldtype": "Long Text"
+  },
+  {
+   "fieldname": "source_content_hash",
+   "label": "Source SHA-256",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "metadata_section",
+   "label": "Generation Metadata",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "translation_provider",
+   "label": "Provider",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "translation_model",
+   "label": "Model",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "translation_route",
+   "label": "Translation Route",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "label": "Requested By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "translated_on",
+   "label": "Translated On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duration_ms",
+   "label": "Duration (ms)",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retry_count",
+   "label": "Retry Count",
+   "fieldtype": "Int",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "label": "Reviewed On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_message",
+   "label": "Error",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_manually_edited_by",
+   "label": "Last Manually Edited By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_manually_edited_on",
+   "label": "Last Manually Edited On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Translation User",
+   "read": 1,
+   "create": 1
+  },
+  {
+   "role": "Translation Editor",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Translation Reviewer",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Translation Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Translation Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "doctype":"DocType", "name":"Translation DocType Configuration", "module":"Offline Translation",
+ "autoname":"field:reference_doctype", "title_field":"reference_doctype", "track_changes":1,
+ "field_order":["enabled","reference_doctype","source_section","source_language_mode","source_language","source_language_field","target_languages","policy_section","auto_translate","translation_trigger","background_translation","translation_priority","display_mode","translatable_fields"],
+ "fields":[
+  {"fieldname":"enabled","label":"Enabled","fieldtype":"Check","default":"1"},
+  {"fieldname":"reference_doctype","label":"Reference DocType","fieldtype":"Link","options":"DocType","reqd":1,"unique":1,"in_list_view":1},
+  {"fieldname":"source_section","label":"Source and Target Languages","fieldtype":"Section Break"},
+  {"fieldname":"source_language_mode","label":"Source Language Mode","fieldtype":"Select","options":"Automatic\nGlobal Default\nFixed\nDocument Field","default":"Automatic","reqd":1},
+  {"fieldname":"source_language","label":"Fixed Source Language","fieldtype":"Link","options":"Language","depends_on":"eval:doc.source_language_mode=='Fixed'","mandatory_depends_on":"eval:doc.source_language_mode=='Fixed'"},
+  {"fieldname":"source_language_field","label":"Source Language Field","fieldtype":"Data","depends_on":"eval:doc.source_language_mode=='Document Field'","mandatory_depends_on":"eval:doc.source_language_mode=='Document Field'"},
+  {"fieldname":"target_languages","label":"Target Languages","fieldtype":"Table","options":"Translation Target Language","description":"Leave empty to use global targets."},
+  {"fieldname":"policy_section","label":"Translation Policy","fieldtype":"Section Break"},
+  {"fieldname":"auto_translate","label":"Automatic Translation","fieldtype":"Check","default":"0"},
+  {"fieldname":"translation_trigger","label":"Translation Trigger","fieldtype":"Select","options":"Manual Only\nOn Save\nOn Submit","default":"Manual Only"},
+  {"fieldname":"background_translation","label":"Background Translation","fieldtype":"Check","default":"1"},
+  {"fieldname":"translation_priority","label":"Priority","fieldtype":"Select","options":"Low\nNormal\nHigh\nCritical","default":"Normal"},
+  {"fieldname":"display_mode","label":"Display Mode","fieldtype":"Select","options":"Original Only\nManual Selection\nDual View\nUser Language","default":"Original Only"},
+  {"fieldname":"translatable_fields","label":"Translatable Fields","fieldtype":"Table","options":"Translation Field Configuration","reqd":1}
+ ],
+ "permissions":[
+  {"role":"Translation Administrator","read":1,"write":1,"create":1,"delete":1},
+  {"role":"Translation Manager","read":1}
+ ]
+}

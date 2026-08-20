@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Frappe/bench artifacts
+*.log
+sites/
+node_modules/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store

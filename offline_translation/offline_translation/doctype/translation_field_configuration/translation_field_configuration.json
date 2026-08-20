@@ -1,0 +1,71 @@
+{
+ "doctype": "DocType",
+ "name": "Translation Field Configuration",
+ "module": "Offline Translation",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "fieldname",
+  "enabled",
+  "field_type",
+  "translate_html",
+  "protect_placeholders",
+  "require_review",
+  "source_language",
+  "overwrite_manual_translations"
+ ],
+ "fields": [
+  {
+   "fieldname": "fieldname",
+   "label": "Field",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "field_type",
+   "label": "Field Type",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "translate_html",
+   "label": "Translate as HTML",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "protect_placeholders",
+   "label": "Protect Placeholders",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "require_review",
+   "label": "Require Review",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "source_language",
+   "label": "Source Language Override",
+   "fieldtype": "Link",
+   "options": "Language"
+  },
+  {
+   "fieldname": "overwrite_manual_translations",
+   "label": "Allow Automatic Manual Override",
+   "fieldtype": "Check",
+   "default": "0",
+   "description": "Allow generated output to replace a manually edited translation."
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "doctype": "DocType",
+ "name": "Translation Settings",
+ "module": "Offline Translation",
+ "issingle": 1,
+ "track_changes": 1,
+ "field_order": [
+  "enabled",
+  "offline_only",
+  "default_provider",
+  "default_source_language",
+  "target_languages",
+  "routing_section",
+  "allow_pivot_translation",
+  "pivot_language",
+  "queue_section",
+  "enable_automatic_retries",
+  "max_retries"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "offline_only",
+   "label": "Offline Only",
+   "fieldtype": "Check",
+   "default": "1",
+   "description": "Prevent providers that are not explicitly local."
+  },
+  {
+   "fieldname": "default_provider",
+   "label": "Default Provider",
+   "fieldtype": "Select",
+   "options": "argos",
+   "default": "argos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_source_language",
+   "label": "Default Source Language",
+   "fieldtype": "Link",
+   "options": "Language"
+  },
+  {
+   "fieldname": "target_languages",
+   "label": "Default Target Languages",
+   "fieldtype": "Table",
+   "options": "Translation Target Language"
+  },
+  {
+   "fieldname": "routing_section",
+   "label": "Translation Routing",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "allow_pivot_translation",
+   "label": "Allow Pivot Translation",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "pivot_language",
+   "label": "Pivot Language",
+   "fieldtype": "Link",
+   "options": "Language",
+   "default": "en"
+  },
+  {
+   "fieldname": "queue_section",
+   "label": "Failure Handling",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "enable_automatic_retries",
+   "label": "Enable Automatic Retries",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "max_retries",
+   "label": "Maximum Retries",
+   "fieldtype": "Int",
+   "default": "3"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Translation Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ]
+}
